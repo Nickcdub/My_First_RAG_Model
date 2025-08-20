@@ -31,9 +31,9 @@ def main():
     try:
         # Test LM Studio connection with a simple query
         test_response = generate_chat_response("test")
-        print("✓ LM Studio connection successful")
+        print(" LM Studio connection successful")
     except Exception as e:
-        print("⚠️  Warning: Could not connect to LM Studio.")
+        print("   Warning: Could not connect to LM Studio.")
         print("   Please make sure LM Studio is running and the server is started.")
         print("   Error: {}".format(str(e)))
         user_input = input("Do you want to continue anyway? (y/n): ")
