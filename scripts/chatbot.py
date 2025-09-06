@@ -24,8 +24,9 @@ def generate_chat_response(user_input: str) -> str:
     # Retrieve relevant knowledge and metadata from vector DB
     relevant_chunks, chunk_metadata = retrieve_relevant_chunks(user_input)
 
+    #Let the model know that data was not found
     if "No relevant data found." in relevant_chunks:
-        return "⚠️ No relevant data found in the database."
+        return "No relevant data found in the database."
 
     # Format the context with source references
     context_with_sources = []
@@ -36,7 +37,7 @@ def generate_chat_response(user_input: str) -> str:
     
     context = "\n\n".join(context_with_sources)
 
-    # Modify the prompt to discourage the model from adding its own sources
+    # Modify the prompt to discourage the model from adding its own sources - HALLUCINATION BAD!!!!
     prompt = f"""You are an AI assistant that strictly answers based on the provided information. 
 If the information is not relevant to the question, respond with "I don't know."
 
